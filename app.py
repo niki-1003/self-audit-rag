@@ -37,11 +37,11 @@ div[data-testid="stExpander"] { background: #111; border: 1px solid #222; border
 # ── Load model and index (cached so it only loads once) ───────────────────────
 @st.cache_resource
 def load_resources():
-    # Build index if it doesn't exist (first run on cloud)
+    import os
     if not os.path.exists("faiss_index.bin") or not os.path.exists("chunks.json"):
         st.info("Building index for the first time... this takes 2-3 minutes.")
-        import subprocess
-        subprocess.run(["python", "ingest.py"], check=True)
+        from ingest import main as build_index
+        build_index()
     
     model = SentenceTransformer("BAAI/bge-base-en-v1.5")
     index, chunks = load_index()
