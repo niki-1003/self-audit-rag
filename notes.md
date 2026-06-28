@@ -1,0 +1,1 @@
+"The self-audit system correctly identified that retrieval was failing on the LLM limitations query (score 2/5). Root cause: embedding model semantic gap — 'limitations' doesn't match 'hallucinations, bias, challenges' in vector space even though they're conceptually identical. Fix: upgrade embedding model."
